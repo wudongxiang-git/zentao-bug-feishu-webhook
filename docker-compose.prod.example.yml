@@ -1,0 +1,15 @@
+# 生产部署示例：复制为 docker-compose.yml 并修改 image 标签
+services:
+  zentao-webhook:
+    image: ghcr.io/wudongxiang-git/zentao-bug-feishu-webhook:latest
+    ports:
+      - "9981:9981"
+    env_file:
+      - ./config/env
+    environment:
+      ACCOUNT_FEISHU_MAP_FILE: /app/account-feishu-map.json
+      LOG_FILE: /app/logs/zentao-bug-feishu.log
+    volumes:
+      - ./config/account-feishu-map.json:/app/account-feishu-map.json:ro
+      - ./logs:/app/logs
+    restart: unless-stopped

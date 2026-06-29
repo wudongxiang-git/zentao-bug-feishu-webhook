@@ -1,0 +1,14 @@
+[Unit]
+Description=ZenTao Bug to Feishu Webhook
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/zentao-webhook
+EnvironmentFile=/opt/zentao-webhook/env
+ExecStart=/usr/bin/python3 /opt/zentao-webhook/zentao-bug-feishu-webhook.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

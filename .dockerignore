@@ -1,0 +1,15 @@
+.git
+.github
+*.md
+!README.md
+account-feishu-map.json
+config/
+logs/
+*.log
+env
+.env
+tests/
+scripts/
+install.sh
+*.service
+*.ps1

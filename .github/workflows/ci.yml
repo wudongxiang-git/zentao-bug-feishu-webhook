@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check
+        run: python -m py_compile zentao-bug-feishu-webhook.py
+
+      - name: Unit tests
+        env:
+          ZENTAO_BASE_URL: http://zentao.example.com/zentao
+          ZENTAO_ACCOUNT: ops-bot
+          ZENTAO_PASSWORD: test
+          ACCOUNT_FEISHU_MAP_FILE: account-feishu-map.json.example
+        run: python -m unittest discover -s tests -v

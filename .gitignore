@@ -1,0 +1,10 @@
+account-feishu-map.json
+env
+.env
+logs/
+*.log
+config/env
+config/account-feishu-map.json
+__pycache__/
+*.pyc
+.pytest_cache/

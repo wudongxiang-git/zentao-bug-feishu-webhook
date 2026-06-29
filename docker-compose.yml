@@ -1,0 +1,16 @@
+# 本地开发：需先准备 config/env 与 config/account-feishu-map.json
+services:
+  zentao-webhook:
+    build: .
+    image: zentao-bug-feishu-webhook:local
+    ports:
+      - "9981:9981"
+    env_file:
+      - ./config/env
+    environment:
+      ACCOUNT_FEISHU_MAP_FILE: /app/account-feishu-map.json
+      LOG_FILE: /app/logs/zentao-bug-feishu.log
+    volumes:
+      - ./config/account-feishu-map.json:/app/account-feishu-map.json:ro
+      - ./logs:/app/logs
+    restart: unless-stopped
